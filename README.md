@@ -1,7 +1,9 @@
 # DCIT 201 Assignment 2: Object-Oriented Programming in PHP
 
 **Name:** Steve Donkor Hark
+
 **Student ID:** 22453766
+
 **Repository:** https://github.com/Wonder7-7/dcit201-assignment2-php-22453766
 
 ## How to run
@@ -48,7 +50,36 @@ Rejected: Cannot modify readonly property StudentRecord::$studentId
 
 ## Question 2: Inheritance
 
-_To be completed._
+### Output
+
+```
+Jasmine Rice 5kg (FD-001) - GHS 120.00, expires 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 25.00, expires 2026-01-31
+LED TV 43 inch (EL-001) - GHS 3,200.00, warranty 24 months
+Galaxy A15 (PH-001) - GHS 2,500.00, warranty 12 months, storage 128 GB
+Rice expired: false
+Milk expired: true
+After 10% discount: Galaxy A15 (PH-001) - GHS 2,250.00, warranty 12 months, storage 128 GB
+Phone is a Product: true
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
+```
+
+### In your README: `$name` and `$sku`
+
+`$name` is `protected` in `Product`, so `Product` and every class that extends it can use it. `SmartPhone` extends `ElectronicItem`, which extends `Product`, so `SmartPhone` can use `$this->name`.
+
+`$sku` is `private`, so only code written inside `Product` can use it. `SmartPhone` cannot use `$this->sku`, but it can get the value through the public method `getSku()`.
+
+### In your README: overriding getSku()
+
+When I added a `getSku()` method to `FoodItem`, PHP showed this error:
+
+```
+Fatal error: Cannot override final method Product::getSku() in ...\q2-inheritance\FoodItem.php on line 27
+```
+
+`getSku()` is declared `final` in `Product`, which means no child class may replace it. PHP stops with a fatal error before the program can run. This guarantees that `getSku()` behaves the same way for every product. I removed the method afterwards.
 
 ## Question 3: Polymorphism
 
@@ -64,3 +95,4 @@ I used Claude (an AI assistant by Anthropic) for this assignment.
 
 - It explained the concepts, gave examples and checked my code for errors.
 - In Question 1, it gave me the start of `getGrade()`, and I completed the remaining grade lines. My `setName()` and `getName()` follow an example it gave me.
+- In Question 2, it explained `Product.php`, `FoodItem.php` and `index.php`. I wrote `ElectronicItem.php` and `SmartPhone.php` by adapting `FoodItem.php`, and it pointed out my mistakes.
