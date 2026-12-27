@@ -24,6 +24,6 @@ class MobileMoney implements PaymentMethod
 
     public function getFee(float $amount): float
     {
-        return $amount * 0.01;   // 1%
+        return $amount * 0.01;
     }
 }
