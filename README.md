@@ -83,7 +83,22 @@ Fatal error: Cannot override final method Product::getSku() in ...\q2-inheritanc
 
 ## Question 3: Polymorphism
 
-_To be completed._
+### Output
+
+```
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: GCB Bank transfer | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Rejected: Phone number must be 10 digits starting with 0
+```
+
+### In your README: how checkout() works
+
+`checkout()` accepts any object that implements `PaymentMethod`, so it knows the object has `getName()` and `getFee()`. When it calls them, PHP runs the version belonging to that object's class. Mobile money charges 1%, card 2.5%, cash nothing and bank transfer GHS 3.50, so the result changes although the code in `checkout()` does not.
+
+To support a gift voucher, I would add a new class, for example `GiftVoucher`, that implements `PaymentMethod` with its own `getName()` and `getFee()`, then load the file and create a voucher object where it is needed. I would not need to change `checkout()`, the interface or the other payment classes.
 
 ## Question 4: Abstraction
 
@@ -95,4 +110,6 @@ I used Claude (an AI assistant by Anthropic) for this assignment.
 
 - It explained the concepts, gave examples and checked my code for errors.
 - In Question 1, it gave me the start of `getGrade()`, and I completed the remaining grade lines. My `setName()` and `getName()` follow an example it gave me.
-- In Question 2, it explained `Product.php`, `FoodItem.php` and `index.php`. I wrote `ElectronicItem.php` and `SmartPhone.php` by adapting `FoodItem.php`, and it pointed out my mistakes.
+- In Question 2, i wrote `ElectronicItem.php` and `SmartPhone.php` by adapting `FoodItem.php`, and it pointed out my mistakes.
+- In Question 3, i wrote `CashPayment.php` with its help.
+- It drafted this README, including the written answers for Questions 1 to 3.
