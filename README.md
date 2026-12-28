@@ -102,7 +102,41 @@ To support a gift voucher, I would add a new class, for example `GiftVoucher`, t
 
 ## Question 4: Abstraction
 
-_To be completed._
+### Output
+
+```
+Name,Lab 1,Lab 2
+Ama Mensah,85,78
+Kofi Boateng,67,72
+Esi Owusu,91,88
+Records: 3. Generated on 2026-12-27
+
+Saved: output/scores.csv
+
+# Lab Scores
+
+| Name | Lab 1 | Lab 2 |
+| --- | --- | --- |
+| Ama Mensah | 85 | 78 |
+| Kofi Boateng | 67 | 72 |
+| Esi Owusu | 91 | 88 |
+
+Records: 3. Generated on 2026-12-27
+
+Saved: output/scores.md
+
+Rejected: Cannot instantiate abstract class ReportExporter
+```
+
+### In your README: final and abstract methods
+
+`export()` is `final` because every report must follow the same steps in the same order: header, rows, then footer. No child class can change that. `formatHeader()` and `formatRow()` are `abstract` because these are the parts that differ between formats, so each child class is forced to write its own.
+
+### In your README: interface, abstract class and trait
+
+- The interface `Exportable` says **what** an exporter must do (`export()` and `getFileExtension()`) without any code. `saveReport()` depends only on it.
+- The abstract class `ReportExporter` holds the **shared** properties and steps, and leaves the format-specific methods to its children. It cannot be created with `new`.
+- The trait `Timestampable` is a **reusable piece of code**, `stamp()`, that any class can use without having to inherit from a particular parent.
 
 ## Use of AI
 
@@ -112,4 +146,5 @@ I used Claude (an AI assistant by Anthropic) for this assignment.
 - In Question 1, it gave me the start of `getGrade()`, and I completed the remaining grade lines. My `setName()` and `getName()` follow an example it gave me.
 - In Question 2, i wrote `ElectronicItem.php` and `SmartPhone.php` by adapting `FoodItem.php`, and it pointed out my mistakes.
 - In Question 3, i wrote `CashPayment.php` with its help.
-- It drafted this README, including the written answers for Questions 1 to 3.
+- In Question 4, i wrote `CsvExporter.php` with its help.
+- It drafted this README, including the written answers for all four questions.
